@@ -5,6 +5,9 @@ Rails.application.routes.draw do
 
   get  '/ctci',              to: 'ctci#index',          as: :ctci
 
+  get  '/distance',          to: 'distance#index',      as: :distance
+  post '/distance',          to: 'distance#index'
+
   get '/card_room',       to: 'card_room#index', as: :card_room
   get '/card_room/:slug', to: 'card_room#show',  as: :card_room_table
 

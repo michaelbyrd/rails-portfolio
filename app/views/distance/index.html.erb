@@ -1,0 +1,174 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+  .distance-page {
+    min-height: 100vh;
+    background: #ededf6;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #0d0f1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+  }
+
+  .distance-inner {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .back-link {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #6b6e84;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  .back-link:hover { color: #0d0f1a; }
+
+  .distance-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 4px 24px rgba(80, 80, 140, 0.08);
+  }
+
+  .distance-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0d0f1a;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.25rem;
+  }
+
+  .distance-subtitle {
+    font-size: 0.9rem;
+    color: #6b6e84;
+    margin-bottom: 1.75rem;
+  }
+
+  .field-group { margin-bottom: 1.25rem; }
+
+  .field-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0d0f1a;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .field-input {
+    width: 100%;
+    border: 1.5px solid #dddde8;
+    border-radius: 10px;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: #0d0f1a;
+    background: #fafafc;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease;
+    outline: none;
+  }
+
+  .field-input:focus { border-color: #5858c8; background: #fff; }
+
+  .submit-btn {
+    width: 100%;
+    background: #0d0f1a;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: opacity 0.15s ease;
+  }
+
+  .submit-btn:hover { opacity: 0.85; }
+
+  .result-divider {
+    border: none;
+    border-top: 1.5px solid #ededf6;
+    margin: 1.5rem 0;
+  }
+
+  .result-numbers {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #0d0f1a;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.35rem;
+  }
+
+  .result-route {
+    font-size: 0.85rem;
+    color: #6b6e84;
+  }
+
+  .error-message {
+    font-size: 0.875rem;
+    color: #c0392b;
+  }
+</style>
+
+<div class="distance-page">
+  <div class="distance-inner">
+
+    <%= link_to "← Home", root_path, class: "back-link" %>
+
+    <div class="distance-card">
+      <h1 class="distance-title">Distance Calculator</h1>
+      <p class="distance-subtitle">How far is it, as the crow flies?</p>
+
+      <%= turbo_frame_tag "distance_calculator" do %>
+
+        <%= form_with url: distance_path, method: :post do |f| %>
+          <div class="field-group">
+            <%= f.label :from, "From", class: "field-label" %>
+            <%= f.text_field :from,
+                value: params[:from],
+                placeholder: "New York, NY  or  40.7128, -74.0060",
+                class: "field-input",
+                autocomplete: "off" %>
+          </div>
+
+          <div class="field-group">
+            <%= f.label :to, "To", class: "field-label" %>
+            <%= f.text_field :to,
+                value: params[:to],
+                placeholder: "Los Angeles, CA  or  34.0522, -118.2437",
+                class: "field-input",
+                autocomplete: "off" %>
+          </div>
+
+          <%= f.submit "Calculate Distance", class: "submit-btn" %>
+        <% end %>
+
+        <% if @result %>
+          <hr class="result-divider">
+          <p class="result-numbers">
+            <%= number_with_delimiter(@result[:miles]) %> miles
+            &middot;
+            <%= number_with_delimiter(@result[:km]) %> km
+          </p>
+          <p class="result-route"><%= @from_label %> &rarr; <%= @to_label %></p>
+        <% elsif @error %>
+          <hr class="result-divider">
+          <p class="error-message"><%= @error %></p>
+        <% end %>
+
+      <% end %>
+    </div>
+
+  </div>
+</div>
