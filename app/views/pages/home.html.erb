@@ -92,6 +92,7 @@
   .card-audio    { background: #c4d4e8; border-color: #afc4dc; }
   .card-cardroom { background: #e8b4a0; border-color: #d8a490; }
   .card-ctci     { background: #c8d8c4; border-color: #b4c8b0; }
+  .card-distance { background: #d4c8e8; border-color: #c4b8d8; }
 
   .card-icon {
     width: 60px;
@@ -159,6 +160,13 @@
         <div class="card-icon">📖</div>
         <div class="card-title">CTCI</div>
         <p class="card-desc">Cracking the Coding Interview — problems and solutions organized by chapter.</p>
+        <span class="card-link">Open →</span>
+      <% end %>
+
+      <%= link_to distance_path, class: "project-card card-distance" do %>
+        <div class="card-icon">🗺️</div>
+        <div class="card-title">Distance Calculator</div>
+        <p class="card-desc">Enter two places and get the straight-line distance. As the crow flies.</p>
         <span class="card-link">Open →</span>
       <% end %>
 
