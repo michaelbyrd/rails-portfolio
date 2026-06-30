@@ -15,9 +15,11 @@ class DistanceController < ApplicationController
     if from_coords.nil? || to_coords.nil?
       @error = "Could not find one or both locations. Try being more specific, or enter coordinates (lat, lng)."
     else
-      @result     = DistanceCalculator.call(*from_coords, *to_coords)
-      @from_label = from_input
-      @to_label   = to_input
+      @result      = DistanceCalculator.call(*from_coords, *to_coords)
+      @from_label  = from_input
+      @to_label    = to_input
+      @from_coords = from_coords
+      @to_coords   = to_coords
     end
   end
 

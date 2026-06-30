@@ -162,6 +162,13 @@
             <%= number_with_delimiter(@result[:km]) %> km
           </p>
           <p class="result-route"><%= @from_label %> &rarr; <%= @to_label %></p>
+          <div data-controller="map"
+               data-map-from-lat-value="<%= @from_coords[0] %>"
+               data-map-from-lng-value="<%= @from_coords[1] %>"
+               data-map-to-lat-value="<%= @to_coords[0] %>"
+               data-map-to-lng-value="<%= @to_coords[1] %>"
+               style="height: 280px; border-radius: 16px; overflow: hidden; margin-top: 1rem; max-width: 480px;">
+          </div>
         <% elsif @error %>
           <hr class="result-divider">
           <p class="error-message"><%= @error %></p>
