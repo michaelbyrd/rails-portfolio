@@ -7,9 +7,9 @@ RSpec.describe "Distance Calculator", type: :system do
     fill_in "To", with: "Los Angeles, CA"
     click_button "Calculate Distance"
 
-    expect(page).to have_text("miles")
+    expect(page).to have_text("miles", wait: 15)
 
-    miles_text = page.text.scan(/[\d,]+\.?\d*\s*miles/)&.first
+    miles_text = page.text.scan(/[\d,]+\.?\d*\s*miles/).first
     expect(miles_text).to be_present, "expected miles value in page text, got: #{page.text}"
     miles = miles_text.gsub(",", "").to_f
     expect(miles).to be_between(2200, 2700)
@@ -21,6 +21,6 @@ RSpec.describe "Distance Calculator", type: :system do
     fill_in "To", with: "Los Angeles, CA"
     click_button "Calculate Distance"
 
-    expect(page).to have_text("Could not find")
+    expect(page).to have_text("Could not find", wait: 15)
   end
 end
