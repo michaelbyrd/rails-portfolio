@@ -9,6 +9,11 @@ export default class extends Controller {
   }
 
   connect() {
+    if (typeof L === 'undefined') {
+      console.warn('[map_controller] Leaflet not loaded — map skipped')
+      return
+    }
+
     const fromCoords = [this.fromLatValue, this.fromLngValue]
     const toCoords   = [this.toLatValue,   this.toLngValue]
 

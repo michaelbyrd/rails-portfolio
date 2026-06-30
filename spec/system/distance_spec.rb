@@ -14,7 +14,7 @@ RSpec.describe "Distance Calculator", type: :system do
     miles = miles_text.gsub(",", "").to_f
     expect(miles).to be_between(2200, 2700)
 
-    expect(page).to have_css("[data-controller='map']", wait: 15)
+    expect(page).to have_css("[data-controller='map']")
   end
 
   it "shows an error for an unresolvable location" do
