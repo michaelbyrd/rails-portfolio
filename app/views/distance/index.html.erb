@@ -45,12 +45,6 @@
     margin-bottom: 0.25rem;
   }
 
-  .distance-subtitle {
-    font-size: 0.9rem;
-    color: #6b6e84;
-    margin-bottom: 1.75rem;
-  }
-
   .field-group { margin-bottom: 1.25rem; }
 
   .field-label {
@@ -127,8 +121,7 @@
     <%= link_to "← Home", root_path, class: "back-link" %>
 
     <div class="distance-card">
-      <h1 class="distance-title">Distance Calculator</h1>
-      <p class="distance-subtitle">How far is it, as the crow flies?</p>
+      <h1 class="distance-title">As the Crow Flies</h1>
 
       <%= turbo_frame_tag "distance_calculator" do %>
 
